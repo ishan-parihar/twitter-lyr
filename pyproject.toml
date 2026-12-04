@@ -60,3 +60,7 @@ ignore = [
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+addopts = "-m 'not smoke'"
+markers = [
+    "smoke: authenticated live Twitter/X CLI checks; run explicitly with `pytest -m smoke`",
+]

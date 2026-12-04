@@ -35,15 +35,33 @@ def _invoke(*args: str):
     return result, payload
 
 
+@pytest.fixture()
+def authenticated_smoke_session():
+    """Require an authenticated local session before any live smoke check."""
+    result, payload = _invoke("status")
+    if (
+        result.exit_code != 0
+        or not isinstance(payload, dict)
+        or not payload.get("ok")
+        or not payload.get("data", {}).get("authenticated")
+    ):
+        pytest.skip(
+            "Twitter/X authentication is required for smoke tests; set "
+            "TWITTER_AUTH_TOKEN and TWITTER_CT0 or log into a supported browser."
+        )
+    return result, payload
+
+
 # ── Auth ────────────────────────────────────────────────────────────────
 
 
 @smoke
+@pytest.mark.usefixtures("authenticated_smoke_session")
 class TestAuth:
     """Verify authentication is working end-to-end."""
 
-    def test_status(self):
-        result, payload = _invoke("status")
+    def test_status(self, authenticated_smoke_session):
+        result, payload = authenticated_smoke_session
         assert result.exit_code == 0, f"status failed: {result.output}"
         assert payload["ok"] is True
         assert payload["data"]["authenticated"] is True
@@ -61,6 +79,7 @@ class TestAuth:
 
 
 @smoke
+@pytest.mark.usefixtures("authenticated_smoke_session")
 class TestReadOnly:
     """Read-only CLI smoke tests."""
 
