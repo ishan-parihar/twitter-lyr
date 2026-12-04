@@ -38,10 +38,12 @@ def test_get_cookies_reextracts_after_verify_failure(monkeypatch) -> None:
     # return live cookies ahead of the mocked browser extraction.
     monkeypatch.setenv("TWITTER_USE_DAEMON", "false")
     monkeypatch.setattr(auth, "load_from_env", lambda: None)
-    extracted = iter([
-        ({"auth_token": "stale-token", "ct0": "stale-csrf", "cookie_string": "stale=1"}, []),
-        ({"auth_token": "fresh-token", "ct0": "fresh-csrf", "cookie_string": "fresh=1"}, []),
-    ])
+    extracted = iter(
+        [
+            ({"auth_token": "stale-token", "ct0": "stale-csrf", "cookie_string": "stale=1"}, []),
+            ({"auth_token": "fresh-token", "ct0": "fresh-csrf", "cookie_string": "fresh=1"}, []),
+        ]
+    )
     monkeypatch.setattr(auth, "extract_from_browser", lambda: next(extracted))
 
     calls = []

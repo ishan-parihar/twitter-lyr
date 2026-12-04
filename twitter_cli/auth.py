@@ -28,9 +28,7 @@ _TWITTER_DOMAINS = {"x.com", "twitter.com", ".x.com", ".twitter.com"}
 
 
 def _is_twitter_domain(domain: str) -> bool:
-    return (
-        domain in _TWITTER_DOMAINS or domain.endswith((".x.com", ".twitter.com"))
-    )
+    return domain in _TWITTER_DOMAINS or domain.endswith((".x.com", ".twitter.com"))
 
 
 # ---------------------------------------------------------------------------

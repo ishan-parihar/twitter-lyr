@@ -64,7 +64,6 @@ from .parser import (
 )
 
 if TYPE_CHECKING:
-
     from .models import Tweet  # noqa: F401
 
 logger = logging.getLogger(__name__)
@@ -724,7 +723,9 @@ class TwitterClient:
             if state == "failed":
                 error = processing.get("error", {})
                 raise MediaUploadError(
-                    "Media processing failed: {} (code {})".format(error.get("message", "Unknown error"), error.get("code", "N/A"))
+                    "Media processing failed: {} (code {})".format(
+                        error.get("message", "Unknown error"), error.get("code", "N/A")
+                    )
                 )
 
             # Wait before next check
@@ -1720,8 +1721,7 @@ class TwitterClient:
         """Build shared headers for authenticated API calls."""
         headers = {
             "Authorization": f"Bearer {BEARER_TOKEN}",
-            "Cookie": self._cookie_string
-            or f"auth_token={self._auth_token}; ct0={self._ct0}",
+            "Cookie": self._cookie_string or f"auth_token={self._auth_token}; ct0={self._ct0}",
             "X-Csrf-Token": self._ct0,
             "X-Twitter-Active-User": "yes",
             "X-Twitter-Auth-Type": "OAuth2Session",

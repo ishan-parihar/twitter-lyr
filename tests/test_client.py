@@ -386,10 +386,12 @@ class TestPaginationBehavior:
         client._request_delay = 0.0
         client._max_count = 200
 
-        responses = iter([
-            {"page": 1},
-            {"page": 2},
-        ])
+        responses = iter(
+            [
+                {"page": 1},
+                {"page": 2},
+            ]
+        )
 
         def _graphql_get(operation_name, variables, features, field_toggles=None):
             return next(responses)
@@ -491,10 +493,12 @@ class TestPaginationBehavior:
         client._request_delay = 0.0
         client._max_count = 200
 
-        responses = iter([
-            {"page": 1},
-            {"page": 2},
-        ])
+        responses = iter(
+            [
+                {"page": 1},
+                {"page": 2},
+            ]
+        )
 
         def _graphql_get(operation_name, variables, features):
             return next(responses)
@@ -1456,17 +1460,19 @@ class TestTwitterAPIError:
 
 class TestParseUserResult:
     def test_coerces_count_fields_to_int(self):
-        user = parse_user_result({
-            "rest_id": "user-1",
-            "legacy": {
-                "name": "Alice",
-                "screen_name": "alice",
-                "followers_count": "1,234",
-                "friends_count": "56",
-                "statuses_count": "78.9",
-                "favourites_count": None,
-            },
-        })
+        user = parse_user_result(
+            {
+                "rest_id": "user-1",
+                "legacy": {
+                    "name": "Alice",
+                    "screen_name": "alice",
+                    "followers_count": "1,234",
+                    "friends_count": "56",
+                    "statuses_count": "78.9",
+                    "favourites_count": None,
+                },
+            }
+        )
 
         assert user is not None
         assert user.followers_count == 1234
@@ -1478,17 +1484,19 @@ class TestParseUserResult:
         """New API shape: name/screen_name/created_at moved to core{},
         profile_image_url to avatar.image_url, location to location.location.
         legacy{} may be empty or missing entirely."""
-        user = parse_user_result({
-            "rest_id": "user-2",
-            "core": {
-                "name": "Bob",
-                "screen_name": "bob",
-                "created_at": "Tue Mar 21 17:25:43 +0000 2023",
-            },
-            "avatar": {"image_url": "https://example.com/bob.jpg"},
-            "location": {"location": "Earth"},
-            "is_blue_verified": True,
-        })
+        user = parse_user_result(
+            {
+                "rest_id": "user-2",
+                "core": {
+                    "name": "Bob",
+                    "screen_name": "bob",
+                    "created_at": "Tue Mar 21 17:25:43 +0000 2023",
+                },
+                "avatar": {"image_url": "https://example.com/bob.jpg"},
+                "location": {"location": "Earth"},
+                "is_blue_verified": True,
+            }
+        )
 
         assert user is not None
         assert user.id == "user-2"
@@ -1501,17 +1509,19 @@ class TestParseUserResult:
 
     def test_prefers_core_over_legacy_when_both_present(self):
         """During the migration both shapes coexist — core{} should win."""
-        user = parse_user_result({
-            "rest_id": "user-3",
-            "core": {"name": "NewName", "screen_name": "new_handle"},
-            "avatar": {"image_url": "https://example.com/new.jpg"},
-            "legacy": {
-                "name": "OldName",
-                "screen_name": "old_handle",
-                "profile_image_url_https": "https://example.com/old.jpg",
-                "description": "old bio",
-            },
-        })
+        user = parse_user_result(
+            {
+                "rest_id": "user-3",
+                "core": {"name": "NewName", "screen_name": "new_handle"},
+                "avatar": {"image_url": "https://example.com/new.jpg"},
+                "legacy": {
+                    "name": "OldName",
+                    "screen_name": "old_handle",
+                    "profile_image_url_https": "https://example.com/old.jpg",
+                    "description": "old bio",
+                },
+            }
+        )
 
         assert user is not None
         assert user.name == "NewName"
@@ -1522,16 +1532,18 @@ class TestParseUserResult:
 
     def test_falls_back_to_legacy_when_core_missing(self):
         """Older response shape with only legacy{} — keep working."""
-        user = parse_user_result({
-            "rest_id": "user-4",
-            "legacy": {
-                "name": "Carol",
-                "screen_name": "carol",
-                "profile_image_url_https": "https://example.com/carol.jpg",
-                "location": "Mars",
-                "created_at": "Mon Jan 01 00:00:00 +0000 2020",
-            },
-        })
+        user = parse_user_result(
+            {
+                "rest_id": "user-4",
+                "legacy": {
+                    "name": "Carol",
+                    "screen_name": "carol",
+                    "profile_image_url_https": "https://example.com/carol.jpg",
+                    "location": "Mars",
+                    "created_at": "Mon Jan 01 00:00:00 +0000 2020",
+                },
+            }
+        )
 
         assert user is not None
         assert user.name == "Carol"

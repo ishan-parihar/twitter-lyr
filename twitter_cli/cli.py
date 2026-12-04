@@ -600,8 +600,10 @@ def _fetch_and_display(
         # Explicit --json/--yaml/--toon flags win over the global --format
         # default ("toon") so `--json` in compact mode still emits JSON.
         output_format = ctx.obj.get("output_format", "toon")
-        fmt = output_format if not (as_json or as_yaml or as_toon) else (
-            "json" if as_json else "yaml" if as_yaml else "toon"
+        fmt = (
+            output_format
+            if not (as_json or as_yaml or as_toon)
+            else ("json" if as_json else "yaml" if as_yaml else "toon")
         )
         if fmt == "toon":
             from .serialization import tweet_to_compact_dict
@@ -653,7 +655,15 @@ def _emit_timeline_structured(tweets, next_cursor, *, as_json, as_yaml, as_toon)
     # page that carries a nextCursor is a legitimate paged result and must
     # keep the machine-readable pagination envelope.
     if not tweets and not next_cursor:
-        return bool(emit_empty_state("tweets", "Try `twitter-lyr feed` or `twitter-lyr search <query>`.", as_json=as_json, as_yaml=as_yaml, as_toon=as_toon))
+        return bool(
+            emit_empty_state(
+                "tweets",
+                "Try `twitter-lyr feed` or `twitter-lyr search <query>`.",
+                as_json=as_json,
+                as_yaml=as_yaml,
+                as_toon=as_toon,
+            )
+        )
     payload = success_payload(tweets_to_data(tweets))
     payload["total_fetched"] = len(tweets)
     if next_cursor:
@@ -833,8 +843,10 @@ def feed_cmd(
         # Explicit --json/--yaml/--toon flags win over the global --format
         # default ("toon") so `--json` in compact mode still emits JSON.
         output_format = ctx.obj.get("output_format", "toon")
-        fmt = output_format if not (as_json or as_yaml or as_toon) else (
-            "json" if as_json else "yaml" if as_yaml else "toon"
+        fmt = (
+            output_format
+            if not (as_json or as_yaml or as_toon)
+            else ("json" if as_json else "yaml" if as_yaml else "toon")
         )
         if fmt == "toon":
             from .serialization import tweet_to_compact_dict
@@ -866,10 +878,12 @@ def update_command(check: bool, as_json: bool) -> None:
     from .updater import run_update
 
     args = (["--check"] if check else []) + (["--json"] if as_json else [])
-    raise click.exceptions.Exit(
-        run_update(args, application="twitter-lyr", package="twitter-lyr")
-    )
+    raise click.exceptions.Exit(run_update(args, application="twitter-lyr", package="twitter-lyr"))
+
+
 cli.add_command(update_command, "upgrade")
+
+
 @cli.command()
 @click.option(
     "--max", "-n", "max_count", type=int, default=None, help="Max number of tweets to fetch."
@@ -1036,7 +1050,9 @@ def _parse_since_date(since_str):
     try:
         return datetime.strptime(since_str, "%Y-%m-%d").replace(tzinfo=UTC)
     except ValueError:
-        raise RuntimeError("Invalid --since date format. Use YYYY-MM-DD (e.g. 2026-01-15).") from None
+        raise RuntimeError(
+            "Invalid --since date format. Use YYYY-MM-DD (e.g. 2026-01-15)."
+        ) from None
 
 
 def _filter_tweets_since(tweets, since_str):
@@ -1969,7 +1985,9 @@ def media_status(media_id, as_json, as_yaml, as_toon):
             console.print("[red]❌ Media processing failed[/red]")
             if error:
                 console.print(
-                    "   Error: {} (code {})".format(error.get("message", "Unknown"), error.get("code", "N/A"))
+                    "   Error: {} (code {})".format(
+                        error.get("message", "Unknown"), error.get("code", "N/A")
+                    )
                 )
         elif state == "in_progress":
             console.print("[yellow]⏳ Media processing: %d%%[/yellow]" % progress)
@@ -2002,7 +2020,10 @@ def auth_status(as_json, as_yaml, as_toon):
         profile = client.fetch_me()
     except (TwitterError, RuntimeError) as exc:
         if emit_structured(
-            error_payload(_error_code_from_exc(exc), str(exc)), as_json=as_json, as_yaml=as_yaml, as_toon=as_toon
+            error_payload(_error_code_from_exc(exc), str(exc)),
+            as_json=as_json,
+            as_yaml=as_yaml,
+            as_toon=as_toon,
         ):
             raise SystemExit(1) from None
         _exit_with_error(exc)
@@ -2037,7 +2058,9 @@ def auth_clear(as_json, as_yaml, as_toon):
         return
 
     if cleared:
-        console.print("[green]✅ Cleared environment variables: {}[/green]".format(", ".join(cleared)))
+        console.print(
+            "[green]✅ Cleared environment variables: {}[/green]".format(", ".join(cleared))
+        )
     else:
         console.print("[yellow]No environment variables to clear.[/yellow]")
     console.print(
@@ -2671,7 +2694,9 @@ def dm_create(participants, as_json, as_yaml, as_toon):
         as_yaml=as_yaml,
         operation=operation,
         progress_lines=[
-            "💬 Creating DM conversation with {}...".format(", ".join("@" + s for s in screen_names))
+            "💬 Creating DM conversation with {}...".format(
+                ", ".join("@" + s for s in screen_names)
+            )
         ],
         success_lines=["[green]✅ DM conversation created![/green]"],
         error_details={"action": "create_dm", "participants": screen_names},
@@ -2933,8 +2958,10 @@ def list_timeline_sub(
         # Explicit --json/--yaml/--toon flags win over the global --format
         # default ("toon") so `--json` in compact mode still emits JSON.
         output_format = ctx.obj.get("output_format", "toon")
-        fmt = output_format if not (as_json or as_yaml or as_toon) else (
-            "json" if as_json else "yaml" if as_yaml else "toon"
+        fmt = (
+            output_format
+            if not (as_json or as_yaml or as_toon)
+            else ("json" if as_json else "yaml" if as_yaml else "toon")
         )
         if fmt == "toon":
             from .serialization import tweet_to_compact_dict

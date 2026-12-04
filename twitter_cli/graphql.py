@@ -88,15 +88,17 @@ FALLBACK_QUERY_IDS = {
 # values left in FALLBACK_QUERY_IDS are fabricated placeholders, not
 # resolvable ops), so issuing them yields a raw 404. Surface an honest
 # error instead of a fabricated-ID request that cannot succeed.
-UNSUPPORTED_FABRICATED_OPS = frozenset({
-    "CreateDMConversation",
-    "SendDM",
-    "GetDMConversations",
-    "GetDMMessages",
-    "MarkDMConversationRead",
-    "SendDMTypingIndicator",
-    "RotateDMEncryptionKeys",
-})
+UNSUPPORTED_FABRICATED_OPS = frozenset(
+    {
+        "CreateDMConversation",
+        "SendDM",
+        "GetDMConversations",
+        "GetDMMessages",
+        "MarkDMConversationRead",
+        "SendDMTypingIndicator",
+        "RotateDMEncryptionKeys",
+    }
+)
 
 # ── Default feature flags ────────────────────────────────────────────────
 _DEFAULT_FEATURES = {
@@ -146,9 +148,9 @@ def _build_graphql_url(query_id, operation_name, variables, features, field_togg
         urllib.parse.quote(json.dumps(compact_features, separators=(",", ":"))),
     )
     if field_toggles:
-        url += "&fieldToggles={}".format(urllib.parse.quote(
-            json.dumps(field_toggles, separators=(",", ":"))
-        ))
+        url += "&fieldToggles={}".format(
+            urllib.parse.quote(json.dumps(field_toggles, separators=(",", ":")))
+        )
     return url
 
 

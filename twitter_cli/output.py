@@ -195,12 +195,14 @@ def emit_empty_state(
 
     Returns True when structured output was used, False for rich (human) output.
     """
-    payload = success_payload({
-        "items": [],
-        "empty": True,
-        "message": f"No {label} found.",
-        "hint": hint,
-    })
+    payload = success_payload(
+        {
+            "items": [],
+            "empty": True,
+            "message": f"No {label} found.",
+            "hint": hint,
+        }
+    )
     if as_toon:
         emit_toon(payload)
         return True

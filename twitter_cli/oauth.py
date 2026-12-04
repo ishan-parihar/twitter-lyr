@@ -239,8 +239,7 @@ class OAuthManager:
         import hashlib
 
         code_challenge = (
-            base64
-            .urlsafe_b64encode(hashlib.sha256(code_verifier.encode()).digest())
+            base64.urlsafe_b64encode(hashlib.sha256(code_verifier.encode()).digest())
             .decode()
             .rstrip("=")
         )
