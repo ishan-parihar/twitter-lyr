@@ -1,3 +1,8 @@
+---
+verified: "63cd804d53156ca00bbce2822a775d805d79c787"
+covers: "twitter_cli/**"
+---
+
 # Structured Output Schema
 
 `twitter-lyr` uses a shared agent-friendly envelope for machine-readable output.
